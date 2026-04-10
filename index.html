@@ -1,0 +1,203 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>steak3 - Daily 3 Goals</title>
+
+<style>
+body {
+  font-family: Arial, sans-serif;
+  background: #0f172a;
+  color: white;
+  margin: 0;
+  padding: 20px;
+}
+
+.container {
+  max-width: 600px;
+  margin: auto;
+}
+
+h1 {
+  text-align: center;
+}
+
+.card {
+  background: #1e293b;
+  padding: 20px;
+  border-radius: 12px;
+  margin-bottom: 20px;
+}
+
+input, button {
+  width: 100%;
+  padding: 10px;
+  margin-top: 10px;
+  border-radius: 8px;
+  border: none;
+}
+
+button {
+  background: #22c55e;
+  color: white;
+  cursor: pointer;
+}
+
+button:hover {
+  opacity: 0.9;
+}
+
+.goal-item {
+  display: flex;
+  align-items: center;
+  margin-top: 10px;
+}
+
+.goal-item input[type="checkbox"] {
+  width: auto;
+  margin-right: 10px;
+}
+
+img {
+  width: 100%;
+  margin-top: 10px;
+  border-radius: 10px;
+}
+</style>
+</head>
+<body>
+
+<div class="container">
+  <h1>🔥 steak3</h1>
+
+  <div class="card">
+    <h3>Select Date</h3>
+    <input type="date" id="datePicker">
+  </div>
+
+  <div class="card">
+    <h3>Set 3 Goals</h3>
+    <input type="text" id="goal1" placeholder="Goal 1">
+    <input type="text" id="goal2" placeholder="Goal 2">
+    <input type="text" id="goal3" placeholder="Goal 3">
+    <button onclick="saveGoals()">Save Goals</button>
+  </div>
+
+  <div class="card">
+    <h3>Your Goals</h3>
+    <div id="goalList"></div>
+  </div>
+
+  <div class="card">
+    <h3>Upload Proof</h3>
+    <input type="file" id="proofInput">
+    <button onclick="uploadProof()">Upload</button>
+    <img id="preview" />
+  </div>
+</div>
+
+<script>
+let selectedDate = "";
+
+const datePicker = document.getElementById("datePicker");
+datePicker.addEventListener("change", () => {
+  selectedDate = datePicker.value;
+  loadData();
+});
+
+function getKey() {
+  return "steak3-" + selectedDate;
+}
+
+function saveGoals() {
+  const g1 = document.getElementById("goal1").value;
+  const g2 = document.getElementById("goal2").value;
+  const g3 = document.getElementById("goal3").value;
+
+  if (!g1 || !g2 || !g3) {
+    alert("Enter all 3 goals");
+    return;
+  }
+
+  const data = {
+    goals: [
+      { text: g1, done: false },
+      { text: g2, done: false },
+      { text: g3, done: false }
+    ],
+    locked: true
+  };
+
+  localStorage.setItem(getKey(), JSON.stringify(data));
+  loadData();
+}
+
+function loadData() {
+  const data = JSON.parse(localStorage.getItem(getKey()));
+
+  const goalList = document.getElementById("goalList");
+  goalList.innerHTML = "";
+
+  if (!data) return;
+
+  data.goals.forEach((g, index) => {
+    const div = document.createElement("div");
+    div.className = "goal-item";
+
+    const checkbox = document.createElement("input");
+    checkbox.type = "checkbox";
+    checkbox.checked = g.done;
+
+    checkbox.onchange = () => {
+      data.goals[index].done = checkbox.checked;
+      localStorage.setItem(getKey(), JSON.stringify(data));
+    };
+
+    const span = document.createElement("span");
+    span.innerText = g.text;
+
+    div.appendChild(checkbox);
+    div.appendChild(span);
+    goalList.appendChild(div);
+  });
+
+  if (data.locked) {
+    document.getElementById("goal1").disabled = true;
+    document.getElementById("goal2").disabled = true;
+    document.getElementById("goal3").disabled = true;
+  }
+}
+
+function uploadProof() {
+  const fileInput = document.getElementById("proofInput");
+  const file = fileInput.files[0];
+
+  if (!file) {
+    alert("Select image");
+    return;
+  }
+
+  const reader = new FileReader();
+  reader.onload = function(e) {
+    localStorage.setItem(getKey() + "-proof", e.target.result);
+    document.getElementById("preview").src = e.target.result;
+  };
+
+  reader.readAsDataURL(file);
+}
+
+function loadProof() {
+  const img = localStorage.getItem(getKey() + "-proof");
+  if (img) {
+    document.getElementById("preview").src = img;
+  }
+}
+
+setInterval(() => {
+  if (selectedDate) loadProof();
+}, 1000);
+</script>
+
+</body>
+</html>
