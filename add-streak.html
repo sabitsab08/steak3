@@ -1,0 +1,320 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0">
+<title>Add New Streak</title>
+<link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@500;600&display=swap" rel="stylesheet">
+<style>
+*{margin:0;padding:0;box-sizing:border-box;font-family:Arial,sans-serif;}
+html,body{height:100%;background:#f3f4f6;}
+body{display:flex;justify-content:center;padding:0 0 80px;}
+
+.wrap{width:100%;max-width:480px;background:#fff;min-height:100vh;}
+
+/* HEADER */
+.header{display:flex;align-items:center;gap:12px;padding:14px 16px;border-bottom:1px solid #e5e7eb;position:sticky;top:0;background:#fff;z-index:10;}
+.back-btn{width:34px;height:34px;border-radius:50%;border:1px solid #e5e7eb;background:#f9fafb;display:flex;align-items:center;justify-content:center;cursor:pointer;flex-shrink:0;text-decoration:none;}
+.page-title{font-family:'Orbitron',sans-serif;font-size:15px;font-weight:600;letter-spacing:0.5px;color:#111;}
+
+/* CONTENT */
+.content{padding:20px 16px;}
+
+/* SECTION LABELS */
+.sec-label{font-size:10px;font-weight:500;color:#9ca3af;text-transform:uppercase;letter-spacing:0.8px;margin-bottom:10px;}
+
+/* STREAK NAME */
+.field-group{margin-bottom:20px;}
+.field-input{width:100%;padding:11px 13px;border:1px solid #d1d5db;border-radius:10px;font-size:15px;color:#111;outline:none;background:#fff;transition:border-color 0.15s;}
+.field-input:focus{border-color:#6b7280;}
+.field-input::placeholder{color:#c4c4c4;}
+
+/* COLOR PICKER */
+.color-row{display:flex;gap:10px;flex-wrap:wrap;margin-bottom:20px;}
+.color-dot{width:32px;height:32px;border-radius:50%;cursor:pointer;border:2px solid transparent;transition:transform 0.15s,border-color 0.15s;flex-shrink:0;}
+.color-dot.selected{border-color:#111;transform:scale(1.12);}
+
+/* ICON PICKER */
+.icon-row{display:grid;grid-template-columns:repeat(6,1fr);gap:8px;margin-bottom:20px;}
+.icon-btn{width:100%;aspect-ratio:1;border-radius:10px;border:1px solid #e5e7eb;background:#f9fafb;display:flex;align-items:center;justify-content:center;cursor:pointer;transition:all 0.15s;font-size:18px;}
+.icon-btn.selected{background:#111;border-color:#111;}
+.icon-btn.selected svg{color:#fff!important;}
+
+/* GOALS LIST */
+.goals-list{margin-bottom:8px;}
+.goal-item{display:flex;align-items:center;justify-content:space-between;padding:11px 13px;border:1px solid #e5e7eb;border-radius:10px;margin-bottom:8px;background:#fff;animation:fadeIn 0.2s ease;}
+@keyframes fadeIn{from{opacity:0;transform:translateY(4px);}to{opacity:1;transform:translateY(0);}}
+.goal-item-name{font-size:14px;color:#111;}
+.goal-remove{width:24px;height:24px;border-radius:50%;border:1px solid #e5e7eb;background:#f9fafb;display:flex;align-items:center;justify-content:center;cursor:pointer;font-size:16px;line-height:1;color:#9ca3af;flex-shrink:0;}
+.goal-remove:hover{background:#fee2e2;border-color:#fca5a5;color:#dc2626;}
+.add-goal-row{display:flex;gap:8px;}
+.add-goal-input{flex:1;min-width:0;padding:10px 12px;border:1px solid #d1d5db;border-radius:10px;font-size:14px;color:#111;outline:none;background:#fff;}
+.add-goal-input:focus{border-color:#6b7280;}
+.add-goal-input::placeholder{color:#c4c4c4;}
+.add-goal-btn{padding:10px 14px;border:none;border-radius:10px;background:#111;color:#fff;font-size:13px;font-weight:600;cursor:pointer;flex-shrink:0;}
+.add-goal-btn:disabled{background:#d1d5db;cursor:not-allowed;}
+.goal-limit-note{font-size:11px;color:#9ca3af;margin-top:6px;min-height:15px;}
+
+/* DIVIDER */
+.divider{height:1px;background:#e5e7eb;margin:20px 0;}
+
+/* TARGET */
+.target-card{border:1px solid #e5e7eb;border-radius:12px;padding:14px 16px;display:flex;align-items:center;justify-content:space-between;}
+.target-left .target-title{font-size:14px;font-weight:500;color:#111;}
+.target-left .target-sub{font-size:12px;color:#9ca3af;margin-top:3px;}
+.target-stepper{display:flex;align-items:center;gap:10px;}
+.stepper-btn{width:30px;height:30px;border-radius:50%;border:1px solid #d1d5db;background:#f9fafb;display:flex;align-items:center;justify-content:center;cursor:pointer;font-size:18px;font-weight:500;color:#6b7280;flex-shrink:0;line-height:1;user-select:none;}
+.stepper-btn:hover{background:#e5e7eb;}
+.stepper-val{font-size:16px;font-weight:700;color:#111;font-family:'Orbitron',sans-serif;min-width:20px;text-align:center;}
+
+/* PREVIEW */
+.preview-card{border:1px solid #e5e7eb;border-radius:12px;padding:14px 16px;display:flex;align-items:center;gap:14px;}
+.preview-icon-circle{width:42px;height:42px;border-radius:50%;display:flex;align-items:center;justify-content:center;flex-shrink:0;font-size:18px;}
+.preview-name{font-size:15px;font-weight:500;color:#111;}
+.preview-sub{font-size:12px;color:#9ca3af;margin-top:3px;}
+
+/* SAVE BUTTON */
+.save-btn-wrap{margin-top:24px;}
+.save-btn{width:100%;padding:13px;border:none;border-radius:12px;background:#111;color:#fff;font-size:15px;font-weight:600;cursor:pointer;transition:background 0.15s;}
+.save-btn:hover{background:#374151;}
+.save-btn:active{transform:scale(0.98);}
+
+/* BOTTOM NAV */
+.bottom-nav{position:fixed;bottom:0;left:0;right:0;background:#fff;border-top:1px solid #e5e7eb;display:flex;justify-content:space-around;align-items:center;padding:8px 0 12px;z-index:99;}
+.nav-item{display:flex;flex-direction:column;align-items:center;gap:3px;cursor:pointer;flex:1;color:#9ca3af;text-decoration:none;}
+.nav-item svg{width:21px;height:21px;}
+.nav-label{font-size:10px;font-weight:500;}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <!-- HEADER -->
+  <div class="header">
+    <a class="back-btn" href="steak3-goal-tracker.html">
+      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#6b7280" stroke-width="2">
+        <polyline points="15 18 9 12 15 6"/>
+      </svg>
+    </a>
+    <div class="page-title">Add New Streak</div>
+  </div>
+
+  <!-- CONTENT -->
+  <div class="content">
+
+    <!-- NAME -->
+    <div class="field-group">
+      <div class="sec-label">Streak name</div>
+      <input class="field-input" id="streakName" type="text" placeholder="e.g. Morning Routine" maxlength="40"/>
+    </div>
+
+    <!-- COLOR -->
+    <div class="field-group">
+      <div class="sec-label">Color</div>
+      <div class="color-row" id="colorRow"></div>
+    </div>
+
+    <!-- ICON -->
+    <div class="field-group">
+      <div class="sec-label">Icon</div>
+      <div class="icon-row" id="iconRow"></div>
+    </div>
+
+    <div class="divider"></div>
+
+    <!-- DAILY GOALS -->
+    <div class="sec-label">Daily goals</div>
+    <div class="goals-list" id="goalsList"></div>
+    <div class="add-goal-row">
+      <input class="add-goal-input" id="goalInput" type="text" placeholder="Add a goal..." maxlength="50"/>
+      <button class="add-goal-btn" id="goalAddBtn">+ Add</button>
+    </div>
+    <div class="goal-limit-note" id="goalNote"></div>
+
+    <div class="divider"></div>
+
+    <!-- TARGET -->
+    <div class="sec-label">Daily target</div>
+    <div class="target-card">
+      <div class="target-left">
+        <div class="target-title">Goals to complete per day</div>
+        <div class="target-sub">Counts as one full streak day.</div>
+      </div>
+      <div class="target-stepper">
+        <div class="stepper-btn" id="stepDown">−</div>
+        <div class="stepper-val" id="stepVal">3</div>
+        <div class="stepper-btn" id="stepUp">+</div>
+      </div>
+    </div>
+
+    <div class="divider"></div>
+
+    <!-- PREVIEW -->
+    <div class="sec-label">Preview</div>
+    <div class="preview-card">
+      <div class="preview-icon-circle" id="previewCircle" style="background:#f1f5f9;">
+        <span id="previewIcon">🎯</span>
+      </div>
+      <div>
+        <div class="preview-name" id="previewName">My Streak</div>
+        <div class="preview-sub" id="previewSub">0 / 3 goals · 0 day streak</div>
+      </div>
+    </div>
+
+    <!-- SAVE -->
+    <div class="save-btn-wrap">
+      <button class="save-btn" id="saveBtn">Save Streak</button>
+    </div>
+
+  </div>
+</div>
+
+<!-- BOTTOM NAV -->
+<nav class="bottom-nav">
+  <a class="nav-item" href="steak3-goal-tracker.html">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+      <rect x="3" y="3" width="7" height="7" rx="1.5"/>
+      <rect x="14" y="3" width="7" height="7" rx="1.5"/>
+      <rect x="3" y="14" width="7" height="7" rx="1.5"/>
+      <rect x="14" y="14" width="7" height="7" rx="1.5"/>
+    </svg>
+    <span class="nav-label">Dashboard</span>
+  </a>
+  <a class="nav-item" href="#">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+      <polyline points="1 4 1 10 7 10"/>
+      <path d="M3.51 15a9 9 0 1 0 .49-4.95"/>
+    </svg>
+    <span class="nav-label">History</span>
+  </a>
+  <a class="nav-item" href="#">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+      <line x1="18" y1="20" x2="18" y2="10"/>
+      <line x1="12" y1="20" x2="12" y2="4"/>
+      <line x1="6" y1="20" x2="6" y2="14"/>
+      <line x1="2" y1="20" x2="22" y2="20"/>
+    </svg>
+    <span class="nav-label">Analysis</span>
+  </a>
+</nav>
+
+<script>
+// ---- COLORS ----
+const COLORS=["#5DCAA5","#7F77DD","#D85A30","#378ADD","#D4537E","#E59A2F","#22c55e","#ec4899","#6366f1","#14b8a6"];
+let selectedColor=COLORS[0];
+const colorRow=document.getElementById("colorRow");
+COLORS.forEach(c=>{
+  const dot=document.createElement("div");
+  dot.className="color-dot"+(c===selectedColor?" selected":"");
+  dot.style.background=c;
+  dot.addEventListener("click",()=>{
+    selectedColor=c;
+    document.querySelectorAll(".color-dot").forEach(d=>d.classList.remove("selected"));
+    dot.classList.add("selected");
+    updatePreview();
+  });
+  colorRow.appendChild(dot);
+});
+
+// ---- ICONS ----
+const ICONS=[
+  {emoji:"🎯"},{emoji:"🏃"},{emoji:"📚"},{emoji:"💧"},{emoji:"🧘"},{emoji:"💪"},
+  {emoji:"🌅"},{emoji:"🥗"},{emoji:"😴"},{emoji:"✍️"},{emoji:"🎵"},{emoji:"🚴"}
+];
+let selectedIcon=ICONS[0].emoji;
+const iconRow=document.getElementById("iconRow");
+ICONS.forEach(ic=>{
+  const btn=document.createElement("div");
+  btn.className="icon-btn"+(ic.emoji===selectedIcon?" selected":"");
+  btn.innerHTML=`<span>${ic.emoji}</span>`;
+  btn.addEventListener("click",()=>{
+    selectedIcon=ic.emoji;
+    document.querySelectorAll(".icon-btn").forEach(b=>b.classList.remove("selected"));
+    btn.classList.add("selected");
+    updatePreview();
+  });
+  iconRow.appendChild(btn);
+});
+
+// ---- GOALS ----
+let goals=[];
+const goalsList=document.getElementById("goalsList");
+const goalInput=document.getElementById("goalInput");
+const goalAddBtn=document.getElementById("goalAddBtn");
+const goalNote=document.getElementById("goalNote");
+
+function renderGoals(){
+  goalsList.innerHTML="";
+  goals.forEach((g,i)=>{
+    const item=document.createElement("div");
+    item.className="goal-item";
+    item.innerHTML=`<div class="goal-item-name">${g}</div><div class="goal-remove" data-i="${i}">×</div>`;
+    item.querySelector(".goal-remove").addEventListener("click",()=>{goals.splice(i,1);renderGoals();updateNote();updatePreview();});
+    goalsList.appendChild(item);
+  });
+  updateNote();
+  updatePreview();
+}
+
+function updateNote(){
+  if(goals.length>=3){
+    goalNote.textContent="Maximum 3 goals added.";
+    goalAddBtn.disabled=true;
+    goalInput.disabled=true;
+    goalInput.placeholder="Max 3 goals reached";
+  }else{
+    const r=3-goals.length;
+    goalNote.textContent=goals.length>0?`${r} more goal${r>1?"s":""} can be added.`:"";
+    goalAddBtn.disabled=false;
+    goalInput.disabled=false;
+    goalInput.placeholder="Add a goal...";
+  }
+}
+
+function addGoal(){
+  const v=goalInput.value.trim();
+  if(!v||goals.length>=3)return;
+  goals.push(v);goalInput.value="";goalInput.focus();
+  renderGoals();
+}
+goalAddBtn.addEventListener("click",addGoal);
+goalInput.addEventListener("keydown",e=>{if(e.key==="Enter")addGoal();});
+
+// ---- STEPPER ----
+let target=3;
+const stepVal=document.getElementById("stepVal");
+document.getElementById("stepDown").addEventListener("click",()=>{if(target>1){target--;stepVal.textContent=target;updatePreview();}});
+document.getElementById("stepUp").addEventListener("click",()=>{if(target<3){target++;stepVal.textContent=target;updatePreview();}});
+
+// ---- PREVIEW ----
+const previewCircle=document.getElementById("previewCircle");
+const previewIcon=document.getElementById("previewIcon");
+const previewName=document.getElementById("previewName");
+const previewSub=document.getElementById("previewSub");
+const streakName=document.getElementById("streakName");
+
+function updatePreview(){
+  previewCircle.style.background=selectedColor+"22";
+  previewIcon.textContent=selectedIcon;
+  previewName.textContent=streakName.value.trim()||"My Streak";
+  previewSub.textContent=`0 / ${target} goals · 0 day streak`;
+}
+
+streakName.addEventListener("input",updatePreview);
+updatePreview();
+
+// ---- SAVE ----
+document.getElementById("saveBtn").addEventListener("click",()=>{
+  const name=streakName.value.trim();
+  if(!name){streakName.focus();streakName.style.borderColor="#ef4444";return;}
+  streakName.style.borderColor="";
+  // Save to localStorage for now
+  const data={name,color:selectedColor,icon:selectedIcon,goals,target,createdAt:new Date().toISOString()};
+  const existing=JSON.parse(localStorage.getItem("streaks")||"[]");
+  existing.push(data);
+  localStorage.setItem("streaks",JSON.stringify(existing));
+  window.location.href="steak3-goal-tracker.html";
+});
+</script>
+</body>
+</html>
