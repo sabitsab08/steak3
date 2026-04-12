@@ -2,202 +2,532 @@
 <html lang="en">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>steak3 - Daily 3 Goals</title>
-
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0">
+<title>Steak3 Goal Tracker</title>
+<link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@500;600&display=swap" rel="stylesheet">
 <style>
-body {
-  font-family: Arial, sans-serif;
-  background: #0f172a;
-  color: white;
-  margin: 0;
-  padding: 20px;
+*{margin:0;padding:0;box-sizing:border-box;font-family:Arial,sans-serif;}
+
+html,body{
+  height:100%;
+  background:#f3f4f6;
 }
 
-.container {
-  max-width: 600px;
-  margin: auto;
+body{
+  display:flex;
+  flex-direction:column;
+  align-items:center;
+  min-height:100vh;
+  padding:0 0 72px;
 }
 
-h1 {
-  text-align: center;
+/* PAGES */
+.page{display:none;width:100%;max-width:480px;flex:1;}
+.page.active{display:block;}
+
+/* ====== MAIN PAGE ====== */
+.wrap{
+  background:#fff;
+  color:#111;
+  width:100%;
+  border-bottom:1px solid #e5e7eb;
 }
 
-.card {
-  background: #1e293b;
-  padding: 20px;
-  border-radius: 12px;
-  margin-bottom: 20px;
-}
+/* HEADER */
+.t-header{display:flex;justify-content:space-between;align-items:center;padding:14px 16px;border-bottom:1px solid #e5e7eb;}
+.t-left{display:flex;align-items:center;gap:8px;}
+.t-title{font-family:'Orbitron',sans-serif;font-size:17px;font-weight:600;letter-spacing:1px;}
+.t-right{display:flex;align-items:center;gap:12px;}
+.streak-badge{display:flex;align-items:center;gap:5px;background:#fff7ed;border:1px solid #fed7aa;border-radius:20px;padding:5px 10px;}
+.streak-badge.pop{animation:badgePop 0.4s ease;}
+@keyframes badgePop{0%{transform:scale(1);}50%{transform:scale(1.18);}100%{transform:scale(1);}}
+.streak-flame{font-size:14px;line-height:1;}
+.streak-count{font-size:12px;font-weight:700;color:#ea580c;font-family:'Orbitron',sans-serif;}
+.profile-btn{width:30px;height:30px;border-radius:50%;background:#e5e7eb;display:flex;align-items:center;justify-content:center;cursor:pointer;border:1px solid #d1d5db;}
 
-input, button {
-  width: 100%;
-  padding: 10px;
-  margin-top: 10px;
-  border-radius: 8px;
-  border: none;
+/* TIMELINE */
+.t-sec{padding:16px 16px 12px;}
+.t-sec-label{font-size:10px;font-weight:500;color:#9ca3af;text-transform:uppercase;letter-spacing:0.8px;margin-bottom:14px;}
+.days-row{display:flex;justify-content:space-between;gap:3px;}
+.day-item{display:flex;flex-direction:column;align-items:center;gap:6px;flex:1;min-width:0;}
+.day-circle{
+  width:100%;aspect-ratio:1;max-width:42px;
+  border-radius:50%;
+  background:#f1f5f9;
+  display:flex;align-items:center;justify-content:center;
+  font-size:13px;font-weight:500;color:#6b7280;
+  border:1px solid #e5e7eb;
+  transition:background 0.4s,border-color 0.4s,color 0.4s;
 }
+.day-circle.today{background:#fff;color:#111;border:2px solid #111;font-weight:700;}
+.day-circle.past{background:#f9fafb;color:#d1d5db;}
+.day-circle.mark-red{background:#fee2e2!important;border-color:#fca5a5!important;color:#dc2626!important;}
+.day-circle.mark-yellow{background:#fef9c3!important;border-color:#fde047!important;color:#b45309!important;}
+.day-circle.mark-green{background:#dcfce7!important;border-color:#86efac!important;color:#16a34a!important;}
+.day-name{font-size:10px;color:#9ca3af;}
+.day-name.today-label{color:#111;font-weight:500;}
 
-button {
-  background: #22c55e;
-  color: white;
-  cursor: pointer;
-}
+/* DIVIDER */
+.divider{height:1px;background:#e5e7eb;margin:0 16px;}
 
-button:hover {
-  opacity: 0.9;
-}
+/* ADD GOAL */
+.add-section{padding:16px;}
+.add-label{font-size:10px;font-weight:500;color:#9ca3af;text-transform:uppercase;letter-spacing:0.8px;margin-bottom:10px;}
+.add-row{display:flex;gap:8px;}
+.add-input{flex:1;min-width:0;padding:9px 12px;border:1px solid #d1d5db;border-radius:10px;font-size:14px;color:#111;outline:none;background:#fff;}
+.add-input:focus{border-color:#6b7280;}
+.add-input::placeholder{color:#9ca3af;}
+.add-input:disabled{background:#f9fafb;color:#9ca3af;}
+.add-btn{padding:9px 14px;border:none;border-radius:10px;background:#111;color:#fff;font-size:13px;font-weight:600;cursor:pointer;white-space:nowrap;flex-shrink:0;}
+.add-btn:disabled{background:#d1d5db;cursor:not-allowed;}
+.limit-note{font-size:11px;color:#9ca3af;margin-top:7px;min-height:16px;}
+.limit-note.maxed{color:#ef4444;}
 
-.goal-item {
-  display: flex;
-  align-items: center;
-  margin-top: 10px;
-}
+/* PLACEHOLDER */
+.placeholder-section{padding:4px 16px 16px;}
+.placeholder-box{border:1.5px dashed #e5e7eb;border-radius:12px;padding:32px 16px;display:flex;flex-direction:column;align-items:center;gap:9px;}
+.placeholder-title{font-size:14px;font-weight:500;color:#9ca3af;}
+.placeholder-sub{font-size:12px;color:#d1d5db;text-align:center;line-height:1.7;}
 
-.goal-item input[type="checkbox"] {
-  width: auto;
-  margin-right: 10px;
-}
+/* GOALS SECTION */
+.goals-outer{display:none;}
+.goals-section{padding:0 16px 16px;}
+.goals-top-label{font-size:10px;font-weight:500;color:#9ca3af;text-transform:uppercase;letter-spacing:0.8px;margin-bottom:10px;margin-top:14px;}
 
-img {
-  width: 100%;
-  margin-top: 10px;
-  border-radius: 10px;
+/* GOAL CARD */
+.goal-card{display:flex;align-items:center;justify-content:space-between;padding:12px 13px;border-radius:10px;border:1px solid #e5e7eb;margin-bottom:8px;background:#fff;animation:fadeIn 0.25s ease;}
+@keyframes fadeIn{from{opacity:0;transform:translateY(5px);}to{opacity:1;transform:translateY(0);}}
+.goal-left{display:flex;align-items:center;gap:10px;}
+.goal-name{font-size:14px;font-weight:500;color:#111;}
+.goal-check{
+  width:26px;height:26px;border-radius:50%;
+  border:1.5px solid #d1d5db;
+  display:flex;align-items:center;justify-content:center;
+  cursor:pointer;flex-shrink:0;
+  transition:all 0.15s;
+  color:transparent;font-size:12px;font-weight:700;
 }
+.goal-check.done{background:#dcfce7;border-color:#86efac;color:#16a34a;}
+
+/* CONGRATS OVERLAY */
+.congrats-overlay{
+  position:fixed;inset:0;
+  background:rgba(0,0,0,0.45);
+  display:flex;align-items:center;justify-content:center;
+  z-index:999;opacity:0;pointer-events:none;transition:opacity 0.3s;
+  padding:20px;
+}
+.congrats-overlay.show{opacity:1;pointer-events:all;}
+.congrats-box{
+  background:#fff;border-radius:20px;padding:32px 24px;
+  width:100%;max-width:320px;text-align:center;
+  transform:scale(0.85);transition:transform 0.35s cubic-bezier(0.34,1.56,0.64,1);
+  position:relative;overflow:hidden;
+}
+.congrats-overlay.show .congrats-box{transform:scale(1);}
+.congrats-emoji{font-size:48px;display:block;margin-bottom:10px;animation:bounce 0.6s ease 0.3s both;}
+@keyframes bounce{0%{transform:scale(0);}60%{transform:scale(1.2);}100%{transform:scale(1);}}
+.congrats-title{font-family:'Orbitron',sans-serif;font-size:16px;font-weight:600;color:#111;margin-bottom:7px;}
+.congrats-sub{font-size:13px;color:#6b7280;line-height:1.6;margin-bottom:18px;}
+.congrats-close{padding:10px 24px;border:none;border-radius:10px;background:#111;color:#fff;font-size:13px;font-weight:600;cursor:pointer;}
+.confetti-piece{position:absolute;width:7px;height:7px;border-radius:2px;animation:confettiFall 1.2s ease forwards;opacity:0;}
+@keyframes confettiFall{0%{opacity:1;transform:translateY(-10px) rotate(0deg);}100%{opacity:0;transform:translateY(200px) rotate(720deg);}}
+
+/* ====== SET STREAK PAGE ====== */
+.set-page{
+  background:#fff;
+  min-height:calc(100vh - 72px);
+  padding:0 16px 24px;
+}
+.set-header{display:flex;align-items:center;gap:12px;padding:16px 0 20px;}
+.back-btn{width:34px;height:34px;border-radius:50%;border:1px solid #e5e7eb;background:#f9fafb;display:flex;align-items:center;justify-content:center;cursor:pointer;flex-shrink:0;}
+.set-title{font-family:'Orbitron',sans-serif;font-size:15px;font-weight:600;letter-spacing:0.5px;}
+.set-label{font-size:11px;font-weight:500;color:#9ca3af;text-transform:uppercase;letter-spacing:0.8px;margin-bottom:10px;}
+.set-card{border:1px solid #e5e7eb;border-radius:12px;padding:14px 16px;margin-bottom:10px;background:#fff;}
+.set-card-title{font-size:14px;font-weight:500;color:#111;margin-bottom:4px;}
+.set-card-sub{font-size:12px;color:#9ca3af;}
+.set-input-row{display:flex;gap:8px;margin-top:8px;}
+.set-input{flex:1;padding:9px 12px;border:1px solid #d1d5db;border-radius:10px;font-size:14px;color:#111;outline:none;background:#fff;}
+.set-input:focus{border-color:#6b7280;}
+.set-save-btn{padding:9px 16px;border:none;border-radius:10px;background:#111;color:#fff;font-size:13px;font-weight:600;cursor:pointer;}
+.streak-goal-list{margin-top:6px;}
+.streak-goal-item{display:flex;align-items:center;justify-content:space-between;padding:11px 14px;border-radius:10px;border:1px solid #e5e7eb;margin-bottom:8px;background:#fff;}
+.streak-goal-name{font-size:14px;color:#111;}
+.streak-goal-remove{width:24px;height:24px;border-radius:50%;border:1px solid #e5e7eb;background:#f9fafb;display:flex;align-items:center;justify-content:center;cursor:pointer;font-size:14px;color:#9ca3af;line-height:1;}
+.streak-goal-remove:hover{background:#fee2e2;border-color:#fca5a5;color:#dc2626;}
+.empty-streak{font-size:13px;color:#d1d5db;padding:12px 0;}
+.set-section-divider{height:1px;background:#e5e7eb;margin:20px 0 16px;}
+.target-row{display:flex;align-items:center;justify-content:space-between;padding:12px 0;}
+.target-label{font-size:14px;font-weight:500;color:#111;}
+.target-sub{font-size:12px;color:#9ca3af;margin-top:2px;}
+.target-input{width:60px;padding:8px 10px;border:1px solid #d1d5db;border-radius:8px;font-size:14px;font-weight:600;color:#111;text-align:center;outline:none;}
+
+/* FLOATING ADD BUTTON */
+.fab{
+  position:fixed;
+  bottom:80px;
+  right:20px;
+  width:48px;height:48px;
+  border-radius:50%;
+  background:#111;
+  display:flex;align-items:center;justify-content:center;
+  cursor:pointer;
+  box-shadow:0 4px 16px rgba(0,0,0,0.2);
+  z-index:100;
+  transition:background 0.15s,transform 0.15s;
+}
+.fab:hover{background:#374151;transform:scale(1.07);}
+
+/* BOTTOM NAV */
+.bottom-nav{
+  position:fixed;bottom:0;left:0;right:0;
+  background:#fff;
+  border-top:1px solid #e5e7eb;
+  display:flex;justify-content:space-around;align-items:center;
+  padding:8px 0 12px;
+  z-index:99;
+}
+.nav-item{display:flex;flex-direction:column;align-items:center;gap:3px;cursor:pointer;flex:1;color:#9ca3af;}
+.nav-item.active{color:#111;}
+.nav-item svg{width:21px;height:21px;}
+.nav-label{font-size:10px;font-weight:500;}
 </style>
 </head>
 <body>
 
-<div class="container">
-  <h1>🔥 steak3</h1>
+<!-- MAIN PAGE -->
+<div class="page active" id="mainPage">
+<div class="wrap">
 
-  <div class="card">
-    <h3>Select Date</h3>
-    <input type="date" id="datePicker">
+  <div class="t-header">
+    <div class="t-left">
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" style="color:#6b7280;">
+        <rect x="3" y="3" width="7" height="7" rx="1.5"/>
+        <rect x="14" y="3" width="7" height="7" rx="1.5"/>
+        <rect x="3" y="14" width="7" height="7" rx="1.5"/>
+        <rect x="14" y="14" width="7" height="7" rx="1.5"/>
+      </svg>
+      <div class="t-title">Steak3</div>
+    </div>
+    <div class="t-right">
+      <div class="streak-badge" id="streakBadge">
+        <span class="streak-flame">🔥</span>
+        <span class="streak-count" id="streakCount">0</span>
+      </div>
+      <div class="profile-btn">
+        <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="#6b7280" stroke-width="2">
+          <circle cx="12" cy="8" r="4"/>
+          <path d="M4 20c0-4 3.6-7 8-7s8 3 8 7"/>
+        </svg>
+      </div>
+    </div>
   </div>
 
-  <div class="card">
-    <h3>Set 3 Goals</h3>
-    <input type="text" id="goal1" placeholder="Goal 1">
-    <input type="text" id="goal2" placeholder="Goal 2">
-    <input type="text" id="goal3" placeholder="Goal 3">
-    <button onclick="saveGoals()">Save Goals</button>
+  <div class="t-sec">
+    <div class="t-sec-label">Timeline</div>
+    <div class="days-row" id="daysRow"></div>
   </div>
 
-  <div class="card">
-    <h3>Your Goals</h3>
-    <div id="goalList"></div>
+  <div class="divider"></div>
+
+  <div class="add-section">
+    <div class="add-label">Add goal</div>
+    <div class="add-row">
+      <input class="add-input" id="goalInput" type="text" placeholder="Enter your goal..." maxlength="50"/>
+      <button class="add-btn" id="addBtn">+ Add</button>
+    </div>
+    <div class="limit-note" id="limitNote"></div>
   </div>
 
-  <div class="card">
-    <h3>Upload Proof</h3>
-    <input type="file" id="proofInput">
-    <button onclick="uploadProof()">Upload</button>
-    <img id="preview" />
+  <div id="placeholderSection">
+    <div class="divider"></div>
+    <div class="placeholder-section">
+      <div class="placeholder-box">
+        <svg width="34" height="34" viewBox="0 0 24 24" fill="none" stroke="#d1d5db" stroke-width="1.5">
+          <rect x="3" y="5" width="18" height="16" rx="2"/>
+          <line x1="7" y1="9" x2="17" y2="9"/>
+          <line x1="7" y1="13" x2="13" y2="13"/>
+          <line x1="3" y1="3" x2="3" y2="7"/>
+          <line x1="12" y1="3" x2="12" y2="5"/>
+          <line x1="21" y1="3" x2="21" y2="7"/>
+        </svg>
+        <div class="placeholder-title">No goals yet</div>
+        <div class="placeholder-sub">Add up to 3 goals for today<br>and start building your streak.</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="goals-outer" id="goalsOuter">
+    <div class="divider"></div>
+    <div class="goals-section" id="goalsSection">
+      <div class="goals-top-label">Today's goals</div>
+    </div>
+  </div>
+
+</div>
+</div>
+
+<!-- SET STREAK PAGE -->
+<div class="page" id="setPage">
+<div class="set-page">
+  <div class="set-header">
+    <div class="back-btn" id="backBtn">
+      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#6b7280" stroke-width="2">
+        <polyline points="15 18 9 12 15 6"/>
+      </svg>
+    </div>
+    <div class="set-title">Set Streak</div>
+  </div>
+
+  <div class="set-label">Daily goals</div>
+  <div class="set-card">
+    <div class="set-card-title">Add goals to your streak</div>
+    <div class="set-card-sub">These goals will appear every day for you to complete.</div>
+    <div class="set-input-row">
+      <input class="set-input" id="streakGoalInput" type="text" placeholder="e.g. Morning walk" maxlength="50"/>
+      <button class="set-save-btn" id="streakAddBtn">Add</button>
+    </div>
+  </div>
+
+  <div class="streak-goal-list" id="streakGoalList">
+    <div class="empty-streak" id="emptyStreak">No goals added yet.</div>
+  </div>
+
+  <div class="set-section-divider"></div>
+
+  <div class="set-label">Daily target</div>
+  <div class="set-card">
+    <div class="target-row">
+      <div>
+        <div class="target-label">Goals to complete per day</div>
+        <div class="target-sub">A full streak day requires this many goals done.</div>
+      </div>
+      <input class="target-input" id="targetInput" type="number" value="3" min="1" max="3"/>
+    </div>
+  </div>
+
+</div>
+</div>
+
+<!-- CONGRATS OVERLAY -->
+<div class="congrats-overlay" id="congratsOverlay">
+  <div class="congrats-box" id="congratsBox">
+    <span class="congrats-emoji">🏆</span>
+    <div class="congrats-title">Perfect Day!</div>
+    <div class="congrats-sub">You completed all your goals today.<br>Your streak grows stronger — keep going!</div>
+    <button class="congrats-close" id="congratsClose">Awesome!</button>
   </div>
 </div>
 
-<script>
-let selectedDate = "";
+<!-- FAB -->
+<div class="fab" id="fabBtn">
+  <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.5">
+    <line x1="12" y1="5" x2="12" y2="19"/>
+    <line x1="5" y1="12" x2="19" y2="12"/>
+  </svg>
+</div>
 
-const datePicker = document.getElementById("datePicker");
-datePicker.addEventListener("change", () => {
-  selectedDate = datePicker.value;
-  loadData();
+<!-- BOTTOM NAV -->
+<nav class="bottom-nav">
+  <div class="nav-item active" id="nav-dashboard">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+      <rect x="3" y="3" width="7" height="7" rx="1.5"/>
+      <rect x="14" y="3" width="7" height="7" rx="1.5"/>
+      <rect x="3" y="14" width="7" height="7" rx="1.5"/>
+      <rect x="14" y="14" width="7" height="7" rx="1.5"/>
+    </svg>
+    <span class="nav-label">Dashboard</span>
+  </div>
+  <div class="nav-item" id="nav-history">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+      <polyline points="1 4 1 10 7 10"/>
+      <path d="M3.51 15a9 9 0 1 0 .49-4.95"/>
+    </svg>
+    <span class="nav-label">History</span>
+  </div>
+  <div class="nav-item" id="nav-analysis">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+      <line x1="18" y1="20" x2="18" y2="10"/>
+      <line x1="12" y1="20" x2="12" y2="4"/>
+      <line x1="6" y1="20" x2="6" y2="14"/>
+      <line x1="2" y1="20" x2="22" y2="20"/>
+    </svg>
+    <span class="nav-label">Analysis</span>
+  </div>
+</nav>
+
+<script>
+// ---- TIMELINE ----
+const dayNames=["Sun","Mon","Tue","Wed","Thu","Fri","Sat"];
+const today=new Date();
+const sow=new Date(today);
+sow.setDate(today.getDate()-today.getDay());
+let todayCircle=null;
+const daysRow=document.getElementById("daysRow");
+for(let i=0;i<7;i++){
+  const d=new Date(sow);d.setDate(sow.getDate()+i);
+  const isT=d.getDate()===today.getDate()&&d.getMonth()===today.getMonth();
+  const isP=d<today&&!isT;
+  const el=document.createElement("div");el.className="day-item";
+  el.innerHTML=`<div class="day-circle ${isT?'today':isP?'past':''}">${d.getDate()}</div><div class="day-name ${isT?'today-label':''}">${dayNames[i]}</div>`;
+  daysRow.appendChild(el);
+  if(isT) todayCircle=el.querySelector(".day-circle");
+}
+
+// ---- STATE ----
+let goals=[];
+let congratsShown=false;
+const TICK_ICON=`<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" style="color:#9ca3af;flex-shrink:0;"><polyline points="20 6 9 17 4 12"/></svg>`;
+const confettiColors=["#f97316","#22c55e","#3b82f6","#eab308","#ec4899","#8b5cf6"];
+
+// ---- REFS ----
+const input=document.getElementById("goalInput");
+const btn=document.getElementById("addBtn");
+const outer=document.getElementById("goalsOuter");
+const section=document.getElementById("goalsSection");
+const noteEl=document.getElementById("limitNote");
+const placeholder=document.getElementById("placeholderSection");
+const streakEl=document.getElementById("streakCount");
+const streakBadge=document.getElementById("streakBadge");
+const overlay=document.getElementById("congratsOverlay");
+const congratsBox=document.getElementById("congratsBox");
+const fabBtn=document.getElementById("fabBtn");
+const mainPage=document.getElementById("mainPage");
+const setPage=document.getElementById("setPage");
+
+// ---- PAGE NAV ----
+function showPage(page){
+  document.querySelectorAll(".page").forEach(p=>p.classList.remove("active"));
+  page.classList.add("active");
+  window.scrollTo(0,0);
+}
+
+fabBtn.addEventListener("click",()=> showPage(setPage));
+document.getElementById("backBtn").addEventListener("click",()=> showPage(mainPage));
+
+document.querySelectorAll(".nav-item").forEach(item=>{
+  item.addEventListener("click",()=>{
+    document.querySelectorAll(".nav-item").forEach(n=>n.classList.remove("active"));
+    item.classList.add("active");
+    showPage(mainPage);
+  });
 });
 
-function getKey() {
-  return "steak3-" + selectedDate;
-}
+// ---- SET STREAK PAGE ----
+let streakGoals=[];
+const streakGoalInput=document.getElementById("streakGoalInput");
+const streakAddBtn=document.getElementById("streakAddBtn");
+const streakGoalList=document.getElementById("streakGoalList");
+const emptyStreak=document.getElementById("emptyStreak");
 
-function saveGoals() {
-  const g1 = document.getElementById("goal1").value;
-  const g2 = document.getElementById("goal2").value;
-  const g3 = document.getElementById("goal3").value;
-
-  if (!g1 || !g2 || !g3) {
-    alert("Enter all 3 goals");
+function renderStreakGoals(){
+  streakGoalList.innerHTML="";
+  if(streakGoals.length===0){
+    streakGoalList.innerHTML=`<div class="empty-streak">No goals added yet.</div>`;
     return;
   }
-
-  const data = {
-    goals: [
-      { text: g1, done: false },
-      { text: g2, done: false },
-      { text: g3, done: false }
-    ],
-    locked: true
-  };
-
-  localStorage.setItem(getKey(), JSON.stringify(data));
-  loadData();
-}
-
-function loadData() {
-  const data = JSON.parse(localStorage.getItem(getKey()));
-
-  const goalList = document.getElementById("goalList");
-  goalList.innerHTML = "";
-
-  if (!data) return;
-
-  data.goals.forEach((g, index) => {
-    const div = document.createElement("div");
-    div.className = "goal-item";
-
-    const checkbox = document.createElement("input");
-    checkbox.type = "checkbox";
-    checkbox.checked = g.done;
-
-    checkbox.onchange = () => {
-      data.goals[index].done = checkbox.checked;
-      localStorage.setItem(getKey(), JSON.stringify(data));
-    };
-
-    const span = document.createElement("span");
-    span.innerText = g.text;
-
-    div.appendChild(checkbox);
-    div.appendChild(span);
-    goalList.appendChild(div);
+  streakGoals.forEach((g,i)=>{
+    const item=document.createElement("div");
+    item.className="streak-goal-item";
+    item.innerHTML=`<div class="streak-goal-name">${g}</div><div class="streak-goal-remove" data-i="${i}">×</div>`;
+    item.querySelector(".streak-goal-remove").addEventListener("click",()=>{
+      streakGoals.splice(i,1);renderStreakGoals();
+    });
+    streakGoalList.appendChild(item);
   });
+}
 
-  if (data.locked) {
-    document.getElementById("goal1").disabled = true;
-    document.getElementById("goal2").disabled = true;
-    document.getElementById("goal3").disabled = true;
+streakAddBtn.addEventListener("click",()=>{
+  const v=streakGoalInput.value.trim();
+  if(!v||streakGoals.length>=3)return;
+  streakGoals.push(v);
+  streakGoalInput.value="";
+  renderStreakGoals();
+});
+streakGoalInput.addEventListener("keydown",e=>{if(e.key==="Enter")streakAddBtn.click();});
+
+// ---- CONFETTI ----
+function spawnConfetti(){
+  for(let i=0;i<26;i++){
+    const p=document.createElement("div");
+    p.className="confetti-piece";
+    p.style.cssText=`left:${Math.random()*100}%;top:${Math.random()*20}%;background:${confettiColors[Math.floor(Math.random()*confettiColors.length)]};animation-delay:${Math.random()*0.5}s;animation-duration:${0.9+Math.random()*0.5}s;transform:rotate(${Math.random()*360}deg)`;
+    congratsBox.appendChild(p);
+    setTimeout(()=>p.remove(),2000);
   }
 }
 
-function uploadProof() {
-  const fileInput = document.getElementById("proofInput");
-  const file = fileInput.files[0];
-
-  if (!file) {
-    alert("Select image");
-    return;
-  }
-
-  const reader = new FileReader();
-  reader.onload = function(e) {
-    localStorage.setItem(getKey() + "-proof", e.target.result);
-    document.getElementById("preview").src = e.target.result;
-  };
-
-  reader.readAsDataURL(file);
+// ---- DAY COLOR ----
+function updateDayColor(done){
+  if(!todayCircle)return;
+  todayCircle.classList.remove("mark-red","mark-yellow","mark-green");
+  if(done===1) todayCircle.classList.add("mark-red");
+  else if(done===2) todayCircle.classList.add("mark-yellow");
+  else if(done>=3){ todayCircle.classList.remove("today"); todayCircle.classList.add("mark-green"); }
+  else todayCircle.classList.add("today");
 }
 
-function loadProof() {
-  const img = localStorage.getItem(getKey() + "-proof");
-  if (img) {
-    document.getElementById("preview").src = img;
+// ---- STREAK COUNT: only count when ALL goals of day are done ----
+function updateStreak(){
+  const total=goals.length;
+  const done=document.querySelectorAll(".goal-check.done").length;
+
+  // streak = 1 only when all goals for the day are done
+  const streakVal=(total>0&&done===total)?1:0;
+  streakEl.textContent=streakVal;
+
+  streakBadge.classList.remove("pop");
+  void streakBadge.offsetWidth;
+  streakBadge.classList.add("pop");
+
+  updateDayColor(done);
+
+  if(done===total&&total>0&&!congratsShown){
+    congratsShown=true;
+    setTimeout(()=>{overlay.classList.add("show");spawnConfetti();},400);
+  }
+  if(done<total) congratsShown=false;
+}
+
+document.getElementById("congratsClose").addEventListener("click",()=>overlay.classList.remove("show"));
+overlay.addEventListener("click",e=>{if(e.target===overlay)overlay.classList.remove("show");});
+
+// ---- NOTE ----
+function updateNote(){
+  if(goals.length>=3){
+    noteEl.textContent="Maximum 3 goals reached for today.";
+    noteEl.classList.add("maxed");
+    btn.disabled=true;input.disabled=true;input.placeholder="Max 3 goals reached";
+  }else if(goals.length>0){
+    const r=3-goals.length;
+    noteEl.textContent=`${r} more goal${r>1?'s':''} can be added today.`;
+    noteEl.classList.remove("maxed");btn.disabled=false;
+  }else{
+    noteEl.textContent="";noteEl.classList.remove("maxed");btn.disabled=false;
   }
 }
 
-setInterval(() => {
-  if (selectedDate) loadProof();
-}, 1000);
+// ---- ADD GOAL ----
+function addGoal(){
+  const val=input.value.trim();
+  if(!val||goals.length>=3)return;
+  goals.push({name:val});
+  placeholder.style.display="none";
+  outer.style.display="block";
+  const idx=goals.length-1;
+  const card=document.createElement("div");
+  card.className="goal-card";
+  card.innerHTML=`<div class="goal-left">${TICK_ICON}<div class="goal-name">${val}</div></div><div class="goal-check" id="chk-${idx}">✓</div>`;
+  const chk=card.querySelector(".goal-check");
+  chk.addEventListener("click",()=>{chk.classList.toggle("done");updateStreak();});
+  section.appendChild(card);
+  input.value="";input.focus();
+  updateNote();
+}
+
+btn.addEventListener("click",addGoal);
+input.addEventListener("keydown",e=>{if(e.key==="Enter")addGoal();});
+updateNote();
 </script>
-
 </body>
 </html>
