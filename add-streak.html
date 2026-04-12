@@ -4,9 +4,9 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0">
 <title>Add New Streak</title>
-<link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@500;600&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@500;600&family=DM+Sans:wght@400;500;600&display=swap" rel="stylesheet">
 <style>
-*{margin:0;padding:0;box-sizing:border-box;font-family:Arial,sans-serif;}
+*{margin:0;padding:0;box-sizing:border-box;font-family:'DM Sans',Arial,sans-serif;}
 html,body{height:100%;background:#f3f4f6;}
 body{display:flex;justify-content:center;padding:0 0 80px;}
 
@@ -17,65 +17,90 @@ body{display:flex;justify-content:center;padding:0 0 80px;}
 .back-btn{width:34px;height:34px;border-radius:50%;border:1px solid #e5e7eb;background:#f9fafb;display:flex;align-items:center;justify-content:center;cursor:pointer;flex-shrink:0;text-decoration:none;}
 .page-title{font-family:'Orbitron',sans-serif;font-size:15px;font-weight:600;letter-spacing:0.5px;color:#111;}
 
+/* QUOTE — minimal strip */
+.quote-strip{display:flex;align-items:flex-start;gap:9px;padding:11px 16px;border-bottom:1px solid #f0f0f0;background:#fff;}
+.q-mark{font-family:Georgia,serif;font-size:22px;line-height:1;color:#d1d5db;flex-shrink:0;margin-top:-1px;}
+.q-body{flex:1;min-width:0;}
+.q-text{font-size:12px;color:#6b7280;line-height:1.55;font-style:italic;}
+.q-author{font-size:11px;color:#b0b7c3;margin-top:3px;}
+.q-loading{font-size:12px;color:#c4c4c4;font-style:italic;}
+.q-refresh{width:24px;height:24px;border-radius:50%;background:transparent;border:1px solid #e5e7eb;color:#c4c4c4;cursor:pointer;display:flex;align-items:center;justify-content:center;flex-shrink:0;margin-top:1px;transition:all 0.2s;}
+.q-refresh:hover{border-color:#9ca3af;color:#6b7280;}
+.q-refresh.spin svg{animation:spin 0.6s linear;}
+@keyframes spin{from{transform:rotate(0deg);}to{transform:rotate(360deg);}}
+
 /* CONTENT */
 .content{padding:20px 16px;}
 
 /* SECTION LABELS */
-.sec-label{font-size:10px;font-weight:500;color:#9ca3af;text-transform:uppercase;letter-spacing:0.8px;margin-bottom:10px;}
+.sec-label{font-size:10px;font-weight:600;color:#9ca3af;text-transform:uppercase;letter-spacing:0.8px;margin-bottom:10px;}
 
-/* STREAK NAME */
+/* INPUT FIELDS */
 .field-group{margin-bottom:20px;}
-.field-input{width:100%;padding:11px 13px;border:1px solid #d1d5db;border-radius:10px;font-size:15px;color:#111;outline:none;background:#fff;transition:border-color 0.15s;}
+.field-input{width:100%;padding:11px 13px;border:1px solid #d1d5db;border-radius:10px;font-size:15px;color:#111;outline:none;background:#fff;transition:border-color 0.15s;font-family:'DM Sans',Arial,sans-serif;}
 .field-input:focus{border-color:#6b7280;}
 .field-input::placeholder{color:#c4c4c4;}
 
-/* COLOR PICKER */
-.color-row{display:flex;gap:10px;flex-wrap:wrap;margin-bottom:20px;}
-.color-dot{width:32px;height:32px;border-radius:50%;cursor:pointer;border:2px solid transparent;transition:transform 0.15s,border-color 0.15s;flex-shrink:0;}
-.color-dot.selected{border-color:#111;transform:scale(1.12);}
-
-/* ICON PICKER */
-.icon-row{display:grid;grid-template-columns:repeat(6,1fr);gap:8px;margin-bottom:20px;}
-.icon-btn{width:100%;aspect-ratio:1;border-radius:10px;border:1px solid #e5e7eb;background:#f9fafb;display:flex;align-items:center;justify-content:center;cursor:pointer;transition:all 0.15s;font-size:18px;}
-.icon-btn.selected{background:#111;border-color:#111;}
-.icon-btn.selected svg{color:#fff!important;}
-
-/* GOALS LIST */
-.goals-list{margin-bottom:8px;}
-.goal-item{display:flex;align-items:center;justify-content:space-between;padding:11px 13px;border:1px solid #e5e7eb;border-radius:10px;margin-bottom:8px;background:#fff;animation:fadeIn 0.2s ease;}
-@keyframes fadeIn{from{opacity:0;transform:translateY(4px);}to{opacity:1;transform:translateY(0);}}
-.goal-item-name{font-size:14px;color:#111;}
-.goal-remove{width:24px;height:24px;border-radius:50%;border:1px solid #e5e7eb;background:#f9fafb;display:flex;align-items:center;justify-content:center;cursor:pointer;font-size:16px;line-height:1;color:#9ca3af;flex-shrink:0;}
-.goal-remove:hover{background:#fee2e2;border-color:#fca5a5;color:#dc2626;}
-.add-goal-row{display:flex;gap:8px;}
-.add-goal-input{flex:1;min-width:0;padding:10px 12px;border:1px solid #d1d5db;border-radius:10px;font-size:14px;color:#111;outline:none;background:#fff;}
-.add-goal-input:focus{border-color:#6b7280;}
-.add-goal-input::placeholder{color:#c4c4c4;}
-.add-goal-btn{padding:10px 14px;border:none;border-radius:10px;background:#111;color:#fff;font-size:13px;font-weight:600;cursor:pointer;flex-shrink:0;}
-.add-goal-btn:disabled{background:#d1d5db;cursor:not-allowed;}
-.goal-limit-note{font-size:11px;color:#9ca3af;margin-top:6px;min-height:15px;}
+/* STREAK PERIOD */
+.period-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:7px;margin-bottom:10px;}
+.period-btn{padding:11px 6px;border:1.5px solid #e5e7eb;border-radius:12px;background:#f9fafb;cursor:pointer;transition:all 0.18s;text-align:center;position:relative;}
+.period-btn:hover{border-color:#d1d5db;background:#f3f4f6;}
+.period-btn.selected{background:#111;border-color:#111;}
+.period-btn .p-days{font-family:'Orbitron',sans-serif;font-size:16px;font-weight:600;color:#111;line-height:1;}
+.period-btn .p-label{font-size:10px;color:#9ca3af;margin-top:4px;font-weight:500;line-height:1.3;}
+.period-btn.selected .p-days,.period-btn.selected .p-label{color:#fff;}
+.period-btn .p-badge{position:absolute;top:-7px;left:50%;transform:translateX(-50%);background:#111;color:#fff;font-size:9px;font-weight:600;padding:2px 7px;border-radius:20px;white-space:nowrap;letter-spacing:0.3px;}
+.period-btn.selected .p-badge{background:#fff;color:#111;}
+/* CUSTOM PERIOD */
+.custom-period-wrap{margin-bottom:20px;}
+.custom-btn{display:flex;align-items:center;justify-content:center;gap:7px;width:100%;padding:10px;border:1.5px dashed #d1d5db;border-radius:12px;background:transparent;cursor:pointer;transition:all 0.18s;color:#9ca3af;font-size:13px;font-weight:500;}
+.custom-btn:hover{border-color:#9ca3af;color:#6b7280;background:#f9fafb;}
+.custom-btn.hidden{display:none;}
+.custom-btn svg{flex-shrink:0;}
+/* custom active card */
+.custom-active{display:none;border:1.5px solid #111;border-radius:12px;overflow:hidden;}
+.custom-active.show{display:block;}
+.custom-active-top{display:flex;align-items:center;justify-content:space-between;padding:10px 13px;background:#111;}
+.custom-active-label{font-size:12px;color:rgba(255,255,255,0.6);font-weight:500;}
+.custom-active-val{font-family:'Orbitron',sans-serif;font-size:14px;font-weight:600;color:#fff;}
+.custom-active-edit{font-size:11px;color:rgba(255,255,255,0.45);cursor:pointer;text-decoration:underline;}
+.custom-input-area{display:flex;align-items:center;gap:0;background:#f9fafb;}
+.custom-day-input{flex:1;padding:12px 14px;border:none;font-family:'Orbitron',sans-serif;font-size:22px;font-weight:600;color:#111;outline:none;background:transparent;min-width:0;}
+.custom-day-input::placeholder{color:#d1d5db;font-size:18px;}
+.custom-day-input::-webkit-inner-spin-button,.custom-day-input::-webkit-outer-spin-button{-webkit-appearance:none;}
+.custom-day-unit{font-size:13px;color:#9ca3af;font-weight:500;padding-right:10px;flex-shrink:0;}
+.custom-confirm-btn{margin:10px 13px 12px;width:calc(100% - 26px);padding:9px;border:none;border-radius:8px;background:#111;color:#fff;font-size:13px;font-weight:600;cursor:pointer;transition:background 0.15s;}
+.custom-confirm-btn:hover{background:#374151;}
 
 /* DIVIDER */
 .divider{height:1px;background:#e5e7eb;margin:20px 0;}
 
-/* TARGET */
-.target-card{border:1px solid #e5e7eb;border-radius:12px;padding:14px 16px;display:flex;align-items:center;justify-content:space-between;}
-.target-left .target-title{font-size:14px;font-weight:500;color:#111;}
-.target-left .target-sub{font-size:12px;color:#9ca3af;margin-top:3px;}
-.target-stepper{display:flex;align-items:center;gap:10px;}
-.stepper-btn{width:30px;height:30px;border-radius:50%;border:1px solid #d1d5db;background:#f9fafb;display:flex;align-items:center;justify-content:center;cursor:pointer;font-size:18px;font-weight:500;color:#6b7280;flex-shrink:0;line-height:1;user-select:none;}
-.stepper-btn:hover{background:#e5e7eb;}
-.stepper-val{font-size:16px;font-weight:700;color:#111;font-family:'Orbitron',sans-serif;min-width:20px;text-align:center;}
+/* COMMITMENT */
+.commitment-subtitle{font-size:12.5px;color:#9ca3af;line-height:1.5;margin-bottom:14px;}
 
-/* PREVIEW */
-.preview-card{border:1px solid #e5e7eb;border-radius:12px;padding:14px 16px;display:flex;align-items:center;gap:14px;}
-.preview-icon-circle{width:42px;height:42px;border-radius:50%;display:flex;align-items:center;justify-content:center;flex-shrink:0;font-size:18px;}
-.preview-name{font-size:15px;font-weight:500;color:#111;}
-.preview-sub{font-size:12px;color:#9ca3af;margin-top:3px;}
+.consequence-list{display:flex;flex-direction:column;gap:8px;margin-bottom:10px;}
+.consequence-item{display:flex;align-items:center;gap:10px;padding:11px 13px;border:1px solid #e5e7eb;border-radius:10px;background:#fff;animation:fadeIn 0.2s ease;}
+@keyframes fadeIn{from{opacity:0;transform:translateY(4px);}to{opacity:1;transform:translateY(0);}}
+.consequence-bullet{width:6px;height:6px;border-radius:50%;background:#111;flex-shrink:0;}
+.consequence-text{flex:1;font-size:13.5px;color:#111;}
+.consequence-remove{width:22px;height:22px;border-radius:50%;border:1px solid #e5e7eb;background:#f9fafb;display:flex;align-items:center;justify-content:center;cursor:pointer;font-size:14px;color:#9ca3af;flex-shrink:0;line-height:1;}
+.consequence-remove:hover{background:#fee2e2;border-color:#fca5a5;color:#dc2626;}
+
+.add-row{display:flex;gap:8px;}
+.add-input{flex:1;min-width:0;padding:10px 12px;border:1px solid #d1d5db;border-radius:10px;font-size:13.5px;color:#111;outline:none;background:#fff;font-family:'DM Sans',Arial,sans-serif;}
+.add-input:focus{border-color:#6b7280;}
+.add-input::placeholder{color:#c4c4c4;}
+.add-btn{padding:10px 14px;border:none;border-radius:10px;background:#111;color:#fff;font-size:13px;font-weight:600;cursor:pointer;flex-shrink:0;}
+
+/* PLEDGE CARD */
+.pledge-card{margin-top:14px;padding:13px 14px;background:#f9fafb;border-radius:10px;border:1px solid #e5e7eb;display:none;}
+.pledge-heading{font-size:10px;font-weight:600;color:#9ca3af;text-transform:uppercase;letter-spacing:0.7px;margin-bottom:8px;}
+.pledge-item{display:flex;align-items:flex-start;gap:7px;font-size:12.5px;color:#374151;padding:3px 0;}
+.pledge-arrow{color:#9ca3af;flex-shrink:0;font-size:12px;margin-top:1px;}
 
 /* SAVE BUTTON */
 .save-btn-wrap{margin-top:24px;}
-.save-btn{width:100%;padding:13px;border:none;border-radius:12px;background:#111;color:#fff;font-size:15px;font-weight:600;cursor:pointer;transition:background 0.15s;}
+.save-btn{width:100%;padding:13px;border:none;border-radius:12px;background:#111;color:#fff;font-size:15px;font-weight:600;cursor:pointer;transition:background 0.15s;font-family:'DM Sans',Arial,sans-serif;}
 .save-btn:hover{background:#374151;}
 .save-btn:active{transform:scale(0.98);}
 
@@ -99,67 +124,93 @@ body{display:flex;justify-content:center;padding:0 0 80px;}
     <div class="page-title">Add New Streak</div>
   </div>
 
+  <!-- QUOTE STRIP -->
+  <div class="quote-strip">
+    <span class="q-mark">"</span>
+    <div class="q-body">
+      <div class="q-text" id="quoteText"><span class="q-loading">Loading quote...</span></div>
+      <div class="q-author" id="quoteAuthor"></div>
+    </div>
+    <button class="q-refresh" id="quoteRefreshBtn" title="New quote">
+      <svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
+        <polyline points="1 4 1 10 7 10"/>
+        <path d="M3.51 15a9 9 0 1 0 .49-4.95"/>
+      </svg>
+    </button>
+  </div>
+
   <!-- CONTENT -->
   <div class="content">
 
     <!-- NAME -->
     <div class="field-group">
-      <div class="sec-label">Streak name</div>
-      <input class="field-input" id="streakName" type="text" placeholder="e.g. Morning Routine" maxlength="40"/>
+      <div class="sec-label">Streak Name</div>
+      <input class="field-input" id="streakName" type="text" placeholder="e.g. Streak No. 1" maxlength="40"/>
     </div>
 
-    <!-- COLOR -->
+    <!-- STREAK PERIOD -->
     <div class="field-group">
-      <div class="sec-label">Color</div>
-      <div class="color-row" id="colorRow"></div>
-    </div>
-
-    <!-- ICON -->
-    <div class="field-group">
-      <div class="sec-label">Icon</div>
-      <div class="icon-row" id="iconRow"></div>
+      <div class="sec-label">Streak Period</div>
+      <div class="period-grid">
+        <div class="period-btn selected" data-days="7">
+          <div class="p-days">7</div>
+          <div class="p-label">1 Week</div>
+        </div>
+        <div class="period-btn" data-days="21">
+          <div class="p-badge">Popular</div>
+          <div class="p-days">21</div>
+          <div class="p-label">3 Weeks</div>
+        </div>
+        <div class="period-btn" data-days="30">
+          <div class="p-days">30</div>
+          <div class="p-label">1 Month</div>
+        </div>
+        <div class="period-btn" data-days="50">
+          <div class="p-days">50</div>
+          <div class="p-label">Challenge</div>
+        </div>
+      </div>
+      <div class="custom-period-wrap">
+        <div class="custom-btn" id="customBtn">
+          <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
+          Custom duration
+        </div>
+        <div class="custom-active" id="customActive">
+          <div class="custom-active-top" id="customConfirmedTop" style="display:none;">
+            <span class="custom-active-label">Custom period</span>
+            <span class="custom-active-val" id="customConfirmedVal"></span>
+            <span class="custom-active-edit" id="customEditBtn">Change</span>
+          </div>
+          <div id="customInputArea">
+            <div class="custom-input-area">
+              <input class="custom-day-input" id="customDayInput" type="number" min="1" max="365" placeholder="0"/>
+              <span class="custom-day-unit">days</span>
+            </div>
+            <button class="custom-confirm-btn" id="customConfirmBtn">Confirm</button>
+          </div>
+        </div>
+      </div>
     </div>
 
     <div class="divider"></div>
 
-    <!-- DAILY GOALS -->
-    <div class="sec-label">Daily goals</div>
-    <div class="goals-list" id="goalsList"></div>
-    <div class="add-goal-row">
-      <input class="add-goal-input" id="goalInput" type="text" placeholder="Add a goal..." maxlength="50"/>
-      <button class="add-goal-btn" id="goalAddBtn">+ Add</button>
+    <!-- COMMITMENT -->
+    <div class="sec-label">Commitment</div>
+    <div class="commitment-subtitle">If I can't complete my goals, I will…</div>
+
+    <div class="consequence-list" id="consequenceList"></div>
+
+    <div class="add-row">
+      <input class="add-input" id="consequenceInput" type="text" placeholder="e.g. 20 push-ups, no phone for 1 hour..." maxlength="80"/>
+      <button class="add-btn" id="consequenceAddBtn">+ Add</button>
     </div>
-    <div class="goal-limit-note" id="goalNote"></div>
 
-    <div class="divider"></div>
-
-    <!-- TARGET -->
-    <div class="sec-label">Daily target</div>
-    <div class="target-card">
-      <div class="target-left">
-        <div class="target-title">Goals to complete per day</div>
-        <div class="target-sub">Counts as one full streak day.</div>
-      </div>
-      <div class="target-stepper">
-        <div class="stepper-btn" id="stepDown">−</div>
-        <div class="stepper-val" id="stepVal">3</div>
-        <div class="stepper-btn" id="stepUp">+</div>
-      </div>
+    <div class="pledge-card" id="pledgeCard">
+      <div class="pledge-heading">Your Pledge</div>
+      <div id="pledgeItems"></div>
     </div>
 
     <div class="divider"></div>
-
-    <!-- PREVIEW -->
-    <div class="sec-label">Preview</div>
-    <div class="preview-card">
-      <div class="preview-icon-circle" id="previewCircle" style="background:#f1f5f9;">
-        <span id="previewIcon">🎯</span>
-      </div>
-      <div>
-        <div class="preview-name" id="previewName">My Streak</div>
-        <div class="preview-sub" id="previewSub">0 / 3 goals · 0 day streak</div>
-      </div>
-    </div>
 
     <!-- SAVE -->
     <div class="save-btn-wrap">
@@ -199,117 +250,163 @@ body{display:flex;justify-content:center;padding:0 0 80px;}
 </nav>
 
 <script>
-// ---- COLORS ----
-const COLORS=["#5DCAA5","#7F77DD","#D85A30","#378ADD","#D4537E","#E59A2F","#22c55e","#ec4899","#6366f1","#14b8a6"];
-let selectedColor=COLORS[0];
-const colorRow=document.getElementById("colorRow");
-COLORS.forEach(c=>{
-  const dot=document.createElement("div");
-  dot.className="color-dot"+(c===selectedColor?" selected":"");
-  dot.style.background=c;
-  dot.addEventListener("click",()=>{
-    selectedColor=c;
-    document.querySelectorAll(".color-dot").forEach(d=>d.classList.remove("selected"));
-    dot.classList.add("selected");
-    updatePreview();
-  });
-  colorRow.appendChild(dot);
-});
-
-// ---- ICONS ----
-const ICONS=[
-  {emoji:"🎯"},{emoji:"🏃"},{emoji:"📚"},{emoji:"💧"},{emoji:"🧘"},{emoji:"💪"},
-  {emoji:"🌅"},{emoji:"🥗"},{emoji:"😴"},{emoji:"✍️"},{emoji:"🎵"},{emoji:"🚴"}
+// ---- QUOTES ----
+const fallbackQuotes=[
+  {text:"The secret of getting ahead is getting started.",author:"Mark Twain"},
+  {text:"It does not matter how slowly you go as long as you do not stop.",author:"Confucius"},
+  {text:"Success is the sum of small efforts, repeated day in and day out.",author:"Robert Collier"},
+  {text:"Discipline is choosing between what you want now and what you want most.",author:"Abraham Lincoln"},
+  {text:"We are what we repeatedly do. Excellence is not an act, but a habit.",author:"Aristotle"},
+  {text:"Small daily improvements over time lead to stunning results.",author:"Robin Sharma"},
+  {text:"Push yourself, because no one else is going to do it for you.",author:"Unknown"},
+  {text:"Motivation gets you going, but discipline keeps you growing.",author:"John C. Maxwell"},
+  {text:"You don't rise to the level of your goals. You fall to the level of your systems.",author:"James Clear"},
+  {text:"The pain of discipline is far less than the pain of regret.",author:"Sarah Bombell"}
 ];
-let selectedIcon=ICONS[0].emoji;
-const iconRow=document.getElementById("iconRow");
-ICONS.forEach(ic=>{
-  const btn=document.createElement("div");
-  btn.className="icon-btn"+(ic.emoji===selectedIcon?" selected":"");
-  btn.innerHTML=`<span>${ic.emoji}</span>`;
-  btn.addEventListener("click",()=>{
-    selectedIcon=ic.emoji;
-    document.querySelectorAll(".icon-btn").forEach(b=>b.classList.remove("selected"));
-    btn.classList.add("selected");
-    updatePreview();
-  });
-  iconRow.appendChild(btn);
-});
+let qIdx=Math.floor(Math.random()*fallbackQuotes.length);
+let isFetching=false;
 
-// ---- GOALS ----
-let goals=[];
-const goalsList=document.getElementById("goalsList");
-const goalInput=document.getElementById("goalInput");
-const goalAddBtn=document.getElementById("goalAddBtn");
-const goalNote=document.getElementById("goalNote");
-
-function renderGoals(){
-  goalsList.innerHTML="";
-  goals.forEach((g,i)=>{
-    const item=document.createElement("div");
-    item.className="goal-item";
-    item.innerHTML=`<div class="goal-item-name">${g}</div><div class="goal-remove" data-i="${i}">×</div>`;
-    item.querySelector(".goal-remove").addEventListener("click",()=>{goals.splice(i,1);renderGoals();updateNote();updatePreview();});
-    goalsList.appendChild(item);
-  });
-  updateNote();
-  updatePreview();
+function showFallback(){
+  qIdx=(qIdx+1)%fallbackQuotes.length;
+  document.getElementById("quoteText").textContent=fallbackQuotes[qIdx].text;
+  document.getElementById("quoteAuthor").textContent="— "+fallbackQuotes[qIdx].author;
 }
 
-function updateNote(){
-  if(goals.length>=3){
-    goalNote.textContent="Maximum 3 goals added.";
-    goalAddBtn.disabled=true;
-    goalInput.disabled=true;
-    goalInput.placeholder="Max 3 goals reached";
+async function fetchQuote(){
+  if(isFetching)return;
+  isFetching=true;
+  const btn=document.getElementById("quoteRefreshBtn");
+  btn.classList.add("spin");
+  document.getElementById("quoteText").innerHTML='<span class="q-loading">Loading...</span>';
+  document.getElementById("quoteAuthor").textContent="";
+  try{
+    const ctrl=new AbortController();
+    const timer=setTimeout(()=>ctrl.abort(),5000);
+    const res=await fetch("https://api.anthropic.com/v1/messages",{
+      method:"POST",
+      headers:{"Content-Type":"application/json"},
+      signal:ctrl.signal,
+      body:JSON.stringify({model:"claude-sonnet-4-20250514",max_tokens:120,
+        messages:[{role:"user",content:'Give me ONE short motivational quote about discipline or building habits. Reply ONLY with valid JSON object: {"text":"quote here","author":"name here"} — no markdown, no extra text.'}]})
+    });
+    clearTimeout(timer);
+    if(!res.ok)throw new Error("api_fail");
+    const data=await res.json();
+    const raw=data.content?.find(b=>b.type==="text")?.text||"";
+    const clean=raw.replace(/```json|```/g,"").trim();
+    const parsed=JSON.parse(clean);
+    if(!parsed.text||!parsed.author)throw new Error("bad_json");
+    document.getElementById("quoteText").textContent=parsed.text;
+    document.getElementById("quoteAuthor").textContent="— "+parsed.author;
+  }catch{
+    showFallback();
+  }finally{
+    isFetching=false;
+    setTimeout(()=>btn.classList.remove("spin"),600);
+  }
+}
+document.getElementById("quoteRefreshBtn").addEventListener("click",fetchQuote);
+// on load just show a fallback instantly, no API call needed
+showFallback();
+
+// ---- PERIOD ----
+let selectedPeriod=7;
+
+document.querySelectorAll(".period-btn").forEach(btn=>{
+  btn.addEventListener("click",()=>{
+    selectedPeriod=parseInt(btn.dataset.days);
+    document.querySelectorAll(".period-btn").forEach(b=>b.classList.remove("selected"));
+    btn.classList.add("selected");
+    // hide custom if open
+    document.getElementById("customActive").classList.remove("show");
+    document.getElementById("customBtn").classList.remove("hidden");
+  });
+});
+
+const customBtn=document.getElementById("customBtn");
+const customActive=document.getElementById("customActive");
+const customDayInput=document.getElementById("customDayInput");
+const customConfirmBtn=document.getElementById("customConfirmBtn");
+const customConfirmedTop=document.getElementById("customConfirmedTop");
+const customConfirmedVal=document.getElementById("customConfirmedVal");
+const customInputArea=document.getElementById("customInputArea");
+const customEditBtn=document.getElementById("customEditBtn");
+
+customBtn.addEventListener("click",()=>{
+  // deselect presets
+  document.querySelectorAll(".period-btn").forEach(b=>b.classList.remove("selected"));
+  customBtn.classList.add("hidden");
+  customActive.classList.add("show");
+  customConfirmedTop.style.display="none";
+  customInputArea.style.display="block";
+  customDayInput.value="";
+  setTimeout(()=>customDayInput.focus(),50);
+});
+
+customConfirmBtn.addEventListener("click",()=>{
+  let v=parseInt(customDayInput.value);
+  if(isNaN(v)||v<1){customDayInput.focus();customDayInput.style.borderBottom="2px solid #ef4444";return;}
+  if(v>365)v=365;
+  customDayInput.style.borderBottom="";
+  selectedPeriod=v;
+  // show confirmed state
+  customConfirmedVal.textContent=v+" days";
+  customConfirmedTop.style.display="flex";
+  customInputArea.style.display="none";
+});
+
+customEditBtn.addEventListener("click",()=>{
+  customConfirmedTop.style.display="none";
+  customInputArea.style.display="block";
+  customDayInput.focus();
+});
+
+// ---- COMMITMENT ----
+let consequences=[];
+const consequenceList=document.getElementById("consequenceList");
+const consequenceInput=document.getElementById("consequenceInput");
+const pledgeCard=document.getElementById("pledgeCard");
+const pledgeItems=document.getElementById("pledgeItems");
+
+function renderConsequences(){
+  consequenceList.innerHTML="";
+  consequences.forEach((c,i)=>{
+    const item=document.createElement("div");
+    item.className="consequence-item";
+    item.innerHTML=`<div class="consequence-bullet"></div><span class="consequence-text">${c}</span><div class="consequence-remove" data-i="${i}">×</div>`;
+    item.querySelector(".consequence-remove").addEventListener("click",()=>{consequences.splice(i,1);renderConsequences();});
+    consequenceList.appendChild(item);
+  });
+  if(consequences.length>0){
+    pledgeCard.style.display="block";
+    pledgeItems.innerHTML="";
+    consequences.forEach(c=>{
+      const el=document.createElement("div");
+      el.className="pledge-item";
+      el.innerHTML=`<span class="pledge-arrow">→</span><span>${c}</span>`;
+      pledgeItems.appendChild(el);
+    });
   }else{
-    const r=3-goals.length;
-    goalNote.textContent=goals.length>0?`${r} more goal${r>1?"s":""} can be added.`:"";
-    goalAddBtn.disabled=false;
-    goalInput.disabled=false;
-    goalInput.placeholder="Add a goal...";
+    pledgeCard.style.display="none";
   }
 }
 
-function addGoal(){
-  const v=goalInput.value.trim();
-  if(!v||goals.length>=3)return;
-  goals.push(v);goalInput.value="";goalInput.focus();
-  renderGoals();
+function addConsequence(){
+  const v=consequenceInput.value.trim();
+  if(!v)return;
+  consequences.push(v);consequenceInput.value="";consequenceInput.focus();
+  renderConsequences();
 }
-goalAddBtn.addEventListener("click",addGoal);
-goalInput.addEventListener("keydown",e=>{if(e.key==="Enter")addGoal();});
-
-// ---- STEPPER ----
-let target=3;
-const stepVal=document.getElementById("stepVal");
-document.getElementById("stepDown").addEventListener("click",()=>{if(target>1){target--;stepVal.textContent=target;updatePreview();}});
-document.getElementById("stepUp").addEventListener("click",()=>{if(target<3){target++;stepVal.textContent=target;updatePreview();}});
-
-// ---- PREVIEW ----
-const previewCircle=document.getElementById("previewCircle");
-const previewIcon=document.getElementById("previewIcon");
-const previewName=document.getElementById("previewName");
-const previewSub=document.getElementById("previewSub");
-const streakName=document.getElementById("streakName");
-
-function updatePreview(){
-  previewCircle.style.background=selectedColor+"22";
-  previewIcon.textContent=selectedIcon;
-  previewName.textContent=streakName.value.trim()||"My Streak";
-  previewSub.textContent=`0 / ${target} goals · 0 day streak`;
-}
-
-streakName.addEventListener("input",updatePreview);
-updatePreview();
+document.getElementById("consequenceAddBtn").addEventListener("click",addConsequence);
+consequenceInput.addEventListener("keydown",e=>{if(e.key==="Enter")addConsequence();});
 
 // ---- SAVE ----
 document.getElementById("saveBtn").addEventListener("click",()=>{
-  const name=streakName.value.trim();
-  if(!name){streakName.focus();streakName.style.borderColor="#ef4444";return;}
-  streakName.style.borderColor="";
-  // Save to localStorage for now
-  const data={name,color:selectedColor,icon:selectedIcon,goals,target,createdAt:new Date().toISOString()};
+  const nameField=document.getElementById("streakName");
+  const name=nameField.value.trim();
+  if(!name){nameField.focus();nameField.style.borderColor="#ef4444";return;}
+  nameField.style.borderColor="";
+  const data={name,period:selectedPeriod,consequences,createdAt:new Date().toISOString()};
   const existing=JSON.parse(localStorage.getItem("streaks")||"[]");
   existing.push(data);
   localStorage.setItem("streaks",JSON.stringify(existing));
